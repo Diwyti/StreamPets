@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "server": {
+    "port": 18940
+  },
+  "channel": {
+    "login": "",
+    "id": "",
+    "excludeBroadcaster": true
+  },
+  "streamerbot": {
+    "url": "ws://127.0.0.1:8080/",
+    "password": "",
+    "actionName": "Питомцы — обработчик",
+    "actionId": ""
+  },
+  "rewards": {
+    "purchase": {
+      "enabled": true,
+      "id": "",
+      "title": "Купить питомца",
+      "cost": 5000
+    },
+    "rename": {
+      "enabled": true,
+      "id": "",
+      "title": "Имя питомца",
+      "cost": 150
+    },
+    "inspect": {
+      "enabled": true,
+      "id": "",
+      "title": "Осмотреть питомца",
+      "cost": 150
+    },
+    "head": {
+      "enabled": true,
+      "id": "",
+      "title": "Крутка: голова питомца",
+      "cost": 2000
+    },
+    "body": {
+      "enabled": true,
+      "id": "",
+      "title": "Крутка: тело питомца",
+      "cost": 2000
+    },
+    "accessory": {
+      "enabled": true,
+      "id": "",
+      "title": "Крутка: аксессуар питомца",
+      "cost": 2000
+    }
+  },
+  "appearance": {
+    "theme": "salted-carp",
+    "petSize": 106,
+    "nameSize": 16,
+    "summonSize": 212,
+    "imageRendering": "pixelated",
+    "soundVolume": 0.12
+  },
+  "behavior": {
+    "gravity": 1800,
+    "floorMargin": 16,
+    "social": true,
+    "emotions": true,
+    "platforms": []
+  },
+  "chat": {
+    "enabled": true,
+    "prefix": "[ПИТОМЦЫ]"
+  },
+  "session": {
+    "profileSync": true
+  }
+}

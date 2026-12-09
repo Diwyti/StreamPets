@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createService}=require('../server.cjs'),png=require('../lib/png.cjs'),{fixture,remove}=require('./helpers.cjs');
+module.exports=async()=>{
+ const root=fixture(),theme='salted-carp',themeRoot=path.join(root,'themes',theme),service=createService({root,port:0,watch:false});await service.listen();const base='http://127.0.0.1:'+service.server.address().port;
+ const info=await(await fetch(base+'/api/config')).json(),image=fs.readFileSync(path.join(themeRoot,'assets/head/classic.png')),data='data:image/png;base64,'+image.toString('base64');
+ const post=async(route,body,headers={})=>{const response=await fetch(base+route,{method:'POST',headers:{'Content-Type':'application/json','X-Pets-Key':info.adminToken,...headers},body:JSON.stringify(body)});return {status:response.status,data:await response.json()};};
+ const create={theme,mode:'create',slot:'head',name:'Лесная панама',rarity:'epic',drop:true,png:data};
+ try{
+  assert.equal(png.inspect(image).width,212);assert.equal(png.inspect(png.transparent()).height,212);assert.throws(()=>png.inspect(Buffer.from('<svg/>')),/PNG/);const damaged=Buffer.from(image);damaged[damaged.length-5]^=1;assert.throws(()=>png.inspect(damaged),/PNG/);
+  const initial=fs.readFileSync(path.join(themeRoot,'items.json'),'utf8');
+  for(const [body,headers]of [[create,{'X-Pets-Key':'wrong'}],[create,{Origin:'http://example.invalid'}],[{...create,theme:'sheep'},{}],[{...create,png:'data:image/svg+xml;base64,PHN2Zy8+'},{}],[{...create,rarity:'unknown'},{}],[{...create,slot:'../outside'},{}],[{...create,name:''},{}]])assert.equal((await post('/api/customization/item',body,headers)).status,400);
+  assert.equal(fs.readFileSync(path.join(themeRoot,'items.json'),'utf8'),initial,'invalid uploads changed the catalog');
+  const created=await post('/api/customization/item',create);assert.equal(created.status,200);const id=created.data.id;assert.match(id,/^custom-[a-f0-9]{20}$/);assert(fs.readFileSync(path.join(themeRoot,'assets/head',id+'.png')).equals(image));assert.equal(created.data.catalog.slots.head.find(i=>i.id===id).rarity,'epic');assert(fs.existsSync(path.join(root,created.data.backup,'items.json')));
+  const concurrent=await Promise.all(['Рыбацкая шапка','Зелёная панама'].map(name=>post('/api/customization/item',{...create,name})));for(const r of concurrent)assert.equal(r.status,200);const manifest=JSON.parse(fs.readFileSync(path.join(themeRoot,'items.json'),'utf8'));assert.equal(new Set(concurrent.map(r=>r.data.id)).size,2);for(const r of concurrent)assert(manifest.items.head[r.data.id]);
+  assert.equal(require('../lib/catalog.cjs').pick(created.data.catalog.slots.head.filter(i=>i.id===id),created.data.catalog.rarities,()=>.1).id,id,'uploaded item did not enter gacha');
+  assert.equal((await post('/api/items',JSON.parse(initial))).status,200);const merged=JSON.parse(fs.readFileSync(path.join(themeRoot,'items.json'),'utf8'));assert(merged.items.head[id],'a stale panel erased a new upload');for(const r of concurrent)assert(merged.items.head[r.data.id],'a stale panel erased a concurrent upload');
+  const replaced=await post('/api/customization/item',{...create,mode:'replace',id,name:'Панама · новое имя',rarity:'rare',drop:false});assert.equal(replaced.status,200);assert.equal(replaced.data.id,id);const item=replaced.data.catalog.slots.head.find(i=>i.id===id);assert.equal(item.name,'Панама · новое имя');assert.equal(item.drop,false);assert.equal(item.rarity,'rare');
+  const beforeCount=replaced.data.catalog.slots.head.length;assert.equal((await post('/api/customization/item',{...create,mode:'replace',id:'../../escape'})).status,400);
+  const basePet=await post('/api/customization/item',{...create,mode:'base',name:'Карасик',rarity:'epic',drop:true});assert.equal(basePet.status,200);assert.equal(basePet.data.id,'classic');assert.equal(basePet.data.catalog.slots.head.length,beforeCount);const classic=basePet.data.catalog.slots.body.find(i=>i.id==='classic');assert.equal(classic.drop,false);assert.equal(classic.rarity,'');assert(fs.readFileSync(path.join(themeRoot,'assets/head/classic.png')).equals(png.transparent()));
+  const media=await(await fetch(base+'/api/customization')).json();assert.equal(media.media.length,3);assert(media.media.every(r=>r.file.endsWith('.png')));assert.equal((await post('/api/customization/media',{theme,role:'../escape',png:data})).status,400);
+  const hash=service.snapshot().presentationHash;assert.equal((await post('/api/customization/media',{theme,role:'logo',png:data})).status,200);assert.notEqual(service.snapshot().presentationHash,hash);assert(fs.readFileSync(path.join(themeRoot,'media/carp.png')).equals(image));
+  const served=await fetch(base+'/pets/assets/head/'+id+'.png');assert.equal(served.status,200);assert(Buffer.from(await served.arrayBuffer()).equals(image));
+  assert.equal((await fetch(base+'/engine/customize.js')).status,200);assert.equal((await fetch(base+'/engine/customize.css')).status,200);
+ }finally{await service.close();remove(root);}
+};

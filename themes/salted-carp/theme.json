@@ -1,0 +1,70 @@
+{
+  "id": "salted-carp",
+  "name": "Salted Carp · Тихий пруд",
+  "version": 1,
+  "labels": {
+    "newResident": "ПРУД ПОПОЛНИЛСЯ",
+    "adopted": "Теперь здесь его место",
+    "pet": "Питомец",
+    "testPet": "Тестовый питомец",
+    "collection": "РЫБАЦКИЕ НАХОДКИ",
+    "testCollection": "ПРОБНЫЙ ЗАБРОС",
+    "equipped": "НОВИНКА · УЖЕ НА ПИТОМЦЕ",
+    "head": "ГОЛОВНОЙ УБОР",
+    "body": "НАРЯД",
+    "accessory": "АКСЕССУАР"
+  },
+  "layers": {
+    "body": {
+      "x": 0,
+      "y": 0,
+      "scale": 1,
+      "zIndex": 1
+    },
+    "head": {
+      "x": 0,
+      "y": 0,
+      "scale": 1,
+      "zIndex": 2
+    },
+    "accessory": {
+      "x": 0,
+      "y": 0,
+      "scale": 1,
+      "zIndex": 3
+    }
+  },
+  "canvas": {
+    "width": 212,
+    "height": 212
+  },
+  "colors": {
+    "accent": "#548d3a",
+    "background": "#101912",
+    "panel": "#19251c",
+    "text": "#f3f0df",
+    "muted": "#a7b39c"
+  },
+  "brand": {
+    "name": "salted_carp",
+    "title": "Пруд питомцев",
+    "primary": "#548d3a"
+  },
+  "editableMedia": [
+    {
+      "id": "background",
+      "title": "Фон пруда в карточках",
+      "file": "pond.png"
+    },
+    {
+      "id": "logo",
+      "title": "Значок рыбы в панели",
+      "file": "carp.png"
+    },
+    {
+      "id": "hook",
+      "title": "Крючок в гаче",
+      "file": "hook.png"
+    }
+  ]
+}

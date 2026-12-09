@@ -1,0 +1,15 @@
+/config/settings.json
+/data/*
+!/data/README.txt
+/logs/*
+!/logs/README.txt
+/runtime/node.exe
+/PACKAGE-MANIFEST.json
+node_modules/
+.env
+.env.*
+!.env.example
+*.bak
+*.bak.*
+*.tmp
+*.log

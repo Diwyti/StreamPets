@@ -1,0 +1,16 @@
+StreamPets 1.0.0
+Windows x64 portable package
+Bundled runtime: Node.js v24.22.1 (runtime\NODE-LICENSE.txt)
+External requirements: OBS Studio + Streamer.bot connected to the recipient's Twitch.
+No npm dependencies. No public website or Twitch extension.
+
+Included: persistent pets, names, inspection, three gacha pools,
+inventory, local outfit editor, physics/dragging/emotions/social scenes,
+isolated tests, clean per-channel data, editable themes and Russian manual.
+
+Default theme: salted-carp (salted_carp / Quiet Pond), primary #548D3A.
+Theme media: themes\salted-carp\media; all UI, summon and gacha designs are
+inside this theme. Sheep sprites are temporary placeholders for future fish.
+The original sheep theme remains available as an alternative.
+All presentation files are under themes and separate from ownership data.
+The original stream installation and its private configuration are not included.

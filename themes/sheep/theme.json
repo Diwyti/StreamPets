@@ -1,0 +1,24 @@
+{
+  "id": "sheep",
+  "name": "Барашки · тестовое оформление",
+  "version": 1,
+  "labels": {
+    "newResident": "НОВЫЙ ПИТОМЕЦ",
+    "adopted": "Теперь он живёт на этом стриме",
+    "pet": "Питомец",
+    "testPet": "Тестовый питомец",
+    "collection": "КОЛЛЕКЦИЯ ПИТОМЦА",
+    "testCollection": "ТЕСТ КОЛЛЕКЦИИ",
+    "equipped": "НОВИНКА · УЖЕ НА ПИТОМЦЕ",
+    "head": "ГОЛОВА",
+    "body": "ТЕЛО",
+    "accessory": "АКСЕССУАР"
+  },
+  "layers": {
+    "body": {"x": 0, "y": 0, "scale": 1, "zIndex": 1},
+    "head": {"x": 0, "y": 0, "scale": 1, "zIndex": 2},
+    "accessory": {"x": 0, "y": 0, "scale": 1, "zIndex": 3}
+  },
+  "canvas": {"width": 212, "height": 212},
+  "colors": {"accent": "#b991ff", "background": "#10141d", "panel": "#192130", "text": "#eff4ff", "muted": "#a3afc4"}
+}

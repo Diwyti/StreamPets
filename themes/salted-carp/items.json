@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "rarities": {
+    "common": {
+      "name": "ОБЫЧНЫЙ",
+      "color": "#95aa7c",
+      "weight": 55
+    },
+    "rare": {
+      "name": "РЕДКИЙ",
+      "color": "#79afb4",
+      "weight": 28
+    },
+    "epic": {
+      "name": "ЭПИЧЕСКИЙ",
+      "color": "#c3cb80",
+      "weight": 14
+    },
+    "legendary": {
+      "name": "ЛЕГЕНДАРНЫЙ",
+      "color": "#e7ba67",
+      "weight": 3
+    }
+  },
+  "items": {
+    "head": {
+      "knit": {
+        "name": "Лавандовая шапка",
+        "rarity": "common",
+        "drop": true
+      },
+      "bucket": {
+        "name": "Панама туриста",
+        "rarity": "common",
+        "drop": true
+      },
+      "cap": {
+        "name": "Кепка курьера",
+        "rarity": "common",
+        "drop": true
+      },
+      "mushroom": {
+        "name": "Мухомор мечты",
+        "rarity": "rare",
+        "drop": true
+      },
+      "frog": {
+        "name": "Лягушачья шапка",
+        "rarity": "rare",
+        "drop": true
+      },
+      "wizard": {
+        "name": "Колпак туманного мага",
+        "rarity": "epic",
+        "drop": true
+      },
+      "astronaut": {
+        "name": "Шлем лунного пастуха",
+        "rarity": "epic",
+        "drop": true
+      },
+      "royal": {
+        "name": "Корона главного барана",
+        "rarity": "legendary",
+        "drop": true
+      },
+      "банка необычный": {
+        "name": "банка",
+        "rarity": "rare",
+        "drop": true
+      },
+      "баран горничная необыч": {
+        "name": "баран горничная",
+        "rarity": "rare",
+        "drop": true
+      },
+      "баран философ эпичесаий": {
+        "name": "баран философ",
+        "rarity": "epic",
+        "drop": true
+      },
+      "вантуз, необычный": {
+        "name": "вантуз",
+        "rarity": "rare",
+        "drop": true
+      },
+      "волк эпический": {
+        "name": "волк",
+        "rarity": "epic",
+        "drop": true
+      },
+      "горбачёв эпический": {
+        "name": "горбачёв",
+        "rarity": "epic",
+        "drop": true
+      },
+      "инопланидзе эпический": {
+        "name": "инопланидзе",
+        "rarity": "epic",
+        "drop": true
+      },
+      "каска необыч": {
+        "name": "каска",
+        "rarity": "rare",
+        "drop": true
+      },
+      "крышка кастрюли необычный": {
+        "name": "крышка кастрюли",
+        "rarity": "rare",
+        "drop": true
+      },
+      "папаха легендарная": {
+        "name": "папаха",
+        "rarity": "legendary",
+        "drop": true
+      },
+      "такаранидзе эпический": {
+        "name": "такаранидзе",
+        "rarity": "epic",
+        "drop": true
+      },
+      "чел который играет в роблокс необычный": {
+        "name": "чел который играет в роблокс",
+        "rarity": "rare",
+        "drop": true
+      },
+      "шлем рыцарь необычный": {
+        "name": "шлем рыцарь",
+        "rarity": "rare",
+        "drop": true
+      },
+      "эмо дивити баран ЛЕГЕНДАРНЫЙ": {
+        "name": "эмо дивити баран",
+        "rarity": "legendary",
+        "drop": true
+      },
+      "пнв эпический": {
+        "name": "пнв",
+        "rarity": "epic",
+        "drop": true
+      }
+    },
+    "body": {
+      "hoodie": {
+        "name": "Уютное худи",
+        "rarity": "common",
+        "drop": true
+      },
+      "raincoat": {
+        "name": "Дождевик облачка",
+        "rarity": "common",
+        "drop": true
+      },
+      "sailor": {
+        "name": "Тельняшка моряка",
+        "rarity": "common",
+        "drop": true
+      },
+      "kimono": {
+        "name": "Кимоно сакуры",
+        "rarity": "rare",
+        "drop": true
+      },
+      "space": {
+        "name": "Костюм исследователя",
+        "rarity": "rare",
+        "drop": true
+      },
+      "vampire": {
+        "name": "Плащ ночного пастуха",
+        "rarity": "epic",
+        "drop": true
+      },
+      "nebula": {
+        "name": "Мантия звёздного тумана",
+        "rarity": "epic",
+        "drop": true
+      },
+      "sovereign": {
+        "name": "Мантия повелителя стада",
+        "rarity": "legendary",
+        "drop": true
+      },
+      "бдсм обычный": {
+        "name": "бдсм",
+        "rarity": "common",
+        "drop": true
+      },
+      "горничная необыч": {
+        "name": "горничная",
+        "rarity": "rare",
+        "drop": true
+      },
+      "кастрюлич эпический": {
+        "name": "кастрюлич",
+        "rarity": "epic",
+        "drop": true
+      },
+      "латы необыч": {
+        "name": "латы",
+        "rarity": "rare",
+        "drop": true
+      },
+      "тело эээээ жука эпический": {
+        "name": "тело эээээ жука",
+        "rarity": "epic",
+        "drop": true
+      },
+      "шавуха эпическая": {
+        "name": "шавуха",
+        "rarity": "epic",
+        "drop": true
+      },
+      "шпротный эпический": {
+        "name": "шпротный",
+        "rarity": "epic",
+        "drop": true
+      }
+    },
+    "accessory": {
+      "scarf": {
+        "name": "Шарф в клетку",
+        "rarity": "common",
+        "drop": true
+      },
+      "glasses": {
+        "name": "Очки умного барашка",
+        "rarity": "common",
+        "drop": true
+      },
+      "bell": {
+        "name": "Звонкий колокольчик",
+        "rarity": "common",
+        "drop": true
+      },
+      "monocle": {
+        "name": "Монокль аристократа",
+        "rarity": "rare",
+        "drop": true
+      },
+      "bowtie": {
+        "name": "Бабочка ведущего",
+        "rarity": "rare",
+        "drop": true
+      },
+      "angel": {
+        "name": "Крылышки доброго барана",
+        "rarity": "epic",
+        "drop": true
+      },
+      "orb": {
+        "name": "Спутник туманного мага",
+        "rarity": "epic",
+        "drop": true
+      },
+      "halo": {
+        "name": "Нимб первого барана",
+        "rarity": "legendary",
+        "drop": true
+      },
+      "барашка по меньше, эпический": {
+        "name": "барашка по меньше",
+        "rarity": "epic",
+        "drop": true
+      },
+      "мангал эпический": {
+        "name": "мангал",
+        "rarity": "epic",
+        "drop": true
+      },
+      "рыб эпический": {
+        "name": "рыб",
+        "rarity": "epic",
+        "drop": true
+      },
+      "удочка, обыч": {
+        "name": "удочка",
+        "rarity": "common",
+        "drop": true
+      },
+      "шашка легендарная": {
+        "name": "шашка",
+        "rarity": "legendary",
+        "drop": true
+      },
+      "шашлычёк эпический": {
+        "name": "шашлычёк",
+        "rarity": "epic",
+        "drop": true
+      },
+      "эээээ не знаю как коментировать необычный": {
+        "name": "эээээ не знаю как коментировать",
+        "rarity": "rare",
+        "drop": true
+      }
+    }
+  }
+}

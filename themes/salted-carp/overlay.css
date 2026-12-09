@@ -1,0 +1,38 @@
+/* SALTED CARP: transparent stream layer, field-card summons, pond ripples. */
+:root{color-scheme:normal!important;--lake-green:#548d3a;--lake-paper:#f2f0db;--lake-line:#8ba56e}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:visible;background:transparent;font-family:Arial,sans-serif}
+#field,#summons{position:absolute;inset:0;pointer-events:none}
+.pet{position:absolute;width:var(--pet-size,106px);height:var(--pet-size,106px);transform-origin:50% 50%;transition:opacity .7s ease;will-change:transform}
+.pet.leaving{opacity:0}
+.pet-name{position:absolute;bottom:calc(var(--pet-size,106px) + 8px + var(--pet-head-rise,0px) + var(--inspection-name-rise,0px));left:50%;transform:translateX(-50%);font-size:var(--name-size,16px);line-height:20px;font-weight:700;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f3f1da;text-shadow:0 2px 2px #081409,0 0 7px #081409}
+.sprite{position:relative;width:100%;aspect-ratio:1;isolation:isolate;overflow:visible;image-rendering:var(--image-rendering,pixelated);filter:drop-shadow(0 3px 2px #08130965);transform-origin:50% 50%;will-change:transform}
+.sprite img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:var(--image-rendering,pixelated)}
+.sprite img[data-slot=head]{transform-origin:50% 40%;animation:lake-nod 4s steps(2,end) infinite alternate}
+.pet:not([data-mode="walking"]) .sprite img[data-slot=head]{animation-play-state:paused}
+.pet-shadow{position:absolute;left:15%;right:15%;height:8px;border-radius:50%;background:#172e1d65;filter:blur(3px);pointer-events:none}
+.pet.arriving .sprite{animation:lake-pet-in .85s cubic-bezier(.18,.8,.3,1.15) both}
+.pet[data-mode="dragging"] .pet-name{color:#dce9b8}
+.pet-emotions{position:absolute;inset:0;width:100%;height:100%;pointer-events:none!important;z-index:4;image-rendering:pixelated}
+.pet[data-inspecting=true] .sprite{filter:drop-shadow(0 0 7px #94b96c80) drop-shadow(0 7px 6px #08140970)}
+.pet[data-inspecting=true] .pet-name{font-size:20px;line-height:24px}
+.summon{position:absolute;left:50%;top:43%;width:390px;height:360px;margin:-180px 0 0 -195px;padding:21px 24px 22px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--lake-paper);text-align:center;isolation:isolate;border:1px solid #93ab72;border-radius:13px;background:linear-gradient(145deg,#253d29f5,#122318fa);box-shadow:inset 0 0 0 5px #c5d0a508,inset 0 1px #d9e4b933,0 12px 30px #03110965;animation:lake-summon-in .65s cubic-bezier(.16,.8,.22,1.1) both}
+.summon:before{content:'';position:absolute;inset:12px;z-index:-1;border:1px solid #b6c99424;border-radius:7px;background:radial-gradient(ellipse at 50% 57%,#548d3a29,transparent 62%)}
+.summon:after{content:'';position:absolute;left:69px;right:69px;top:100px;height:155px;z-index:-1;border:1px solid #a5c48433;border-radius:50%;box-shadow:0 0 0 12px #92b16e0c,0 0 0 26px #92b16e09;transform:scaleY(.42);animation:lake-ripples 2.8s ease-in-out infinite alternate}
+.summon .aura{position:absolute;inset:0;z-index:-2;border-radius:inherit;background:url('/theme/media/pond.png') center 36%/cover no-repeat;opacity:.12}
+.summon small{font-size:11px;font-weight:700;letter-spacing:.2em;color:#d6e3b6;margin-bottom:9px;text-shadow:0 1px 3px #081409}
+.summon small:before,.summon small:after{content:'—';padding:0 9px;color:#87ab62}
+.summon .sprite{width:var(--summon-size,212px);flex:none;animation:lake-reveal .9s cubic-bezier(.2,.8,.2,1.1) both}
+.summon strong{max-width:330px;font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.15;font-weight:400;overflow-wrap:anywhere;color:#fff5d8;text-shadow:0 2px 3px #061109}
+.summon em{font-size:12px;font-style:normal;margin-top:7px;color:#b7c7a3}
+.summon.out{animation:lake-summon-out .65s cubic-bezier(.4,0,.4,1) forwards}
+.spark{position:absolute;left:50%;top:48%;width:5px;height:7px;border-radius:70% 35% 65% 45%;background:#b1cfac;box-shadow:0 0 6px #c9e5b850;animation:lake-spark 1.8s ease-out both;animation-delay:var(--delay)}
+@keyframes lake-nod{to{translate:0 -2px}}
+@keyframes lake-pet-in{0%{opacity:0;scale:.35 1.2;translate:0 -38px}65%{opacity:1;scale:1.08 .9;translate:0 2px}to{scale:1;translate:0 0}}
+@keyframes lake-summon-in{from{opacity:0;scale:.82 .5;translate:0 -24px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes lake-reveal{from{opacity:0;scale:.45;translate:0 14px}65%{opacity:1;scale:1.06;translate:0 -3px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes lake-ripples{to{transform:scale(1.12,.48);opacity:.5}}
+@keyframes lake-summon-out{to{opacity:0;scale:.85 .18;translate:0 55px}}
+@keyframes lake-spark{from{opacity:0;translate:0 0;scale:0}15%{opacity:1;scale:1}to{opacity:0;translate:var(--x) var(--y);rotate:130deg;scale:.3}}
+@media(max-width:480px){.summon{width:calc(100vw - 30px);left:15px;margin-left:0}.summon strong{font-size:24px}.summon small{letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.sprite img,.summon,.summon .sprite,.summon:after,.spark,.pet.arriving .sprite{animation:none!important}.spark{display:none}}
