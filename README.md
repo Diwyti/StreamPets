@@ -4,6 +4,24 @@
 
 **[Скачать готовую версию для Windows](https://github.com/Diwyti/StreamPets/releases/latest/download/StreamPets-win-x64.zip)** · [Все версии](https://github.com/Diwyti/StreamPets/releases)
 
+## Скриншоты
+
+### Питомцы и гача
+
+![Питомцы зрителей и результат крутки](docs/screenshots/pets-and-gacha.png)
+
+### Загрузка и примерка PNG
+
+![Добавление предмета с названием, редкостью и примеркой](docs/screenshots/png-editor.png)
+
+### Базовые части питомца
+
+![Отдельная настройка тела и головы с предпросмотром сборки](docs/screenshots/base-parts.png)
+
+### Гардероб
+
+![Выбор головы, костюма и аксессуара для питомца](docs/screenshots/wardrobe.png)
+
 ## Что умеет
 
 - Запоминает владельцев питомцев, их имена и коллекции одежды.
