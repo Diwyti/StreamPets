@@ -2,6 +2,10 @@
 
 Питомцы зрителей для Twitch и OBS с локальной панелью управления.
 
+Проект сделан для узкого круга людей.
+
+Спасибо **[САЛЁНОМУ КАРПУ](https://www.twitch.tv/salted_carp)** за идею!
+
 **[Скачать готовую версию для Windows](https://github.com/Diwyti/StreamPets/releases/latest/download/StreamPets-win-x64.zip)** · [Все версии](https://github.com/Diwyti/StreamPets/releases)
 
 ## Скриншоты
