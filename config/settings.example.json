@@ -65,6 +65,22 @@
     "floorMargin": 16,
     "social": true,
     "emotions": true,
+    "faceMovement": false,
+    "invertFacing": false,
+    "swimMotion": false,
+    "emotionEffects": {
+      "drop": true,
+      "star": true,
+      "heart": true,
+      "puff": true,
+      "alarm": true,
+      "burst": true,
+      "anger": true,
+      "question": true,
+      "sleep": true,
+      "leaf": true,
+      "streak": true
+    },
     "platforms": []
   },
   "chat": {

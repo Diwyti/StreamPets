@@ -28,5 +28,41 @@
   const dx=(point.x-x)/Math.max(.1,1+impactX),dy=(point.y-y)/Math.max(.1,1+impactY),cos=Math.cos(angle),sin=Math.sin(angle),localX=cos*dx+sin*dy,localY=-sin*dx+cos*dy;
   return Math.abs(localX)<=size*.58&&localY>=size*.5-size*Math.max(1,ratio)-27&&localY<=size*.55;
  }
- return {skin,hit};
+ // Bend the assembled layers together, keeping hats and accessories attached.
+ // The source is cached; only narrow columns move while the pet is walking.
+ class Swim{
+  constructor(el,{base=canvasSize,reverse=false}={}){
+   this.el=el;this.base=base;this.reverse=reverse;this.weight=0;this.phase=0;this.dirty=true;this.ready=false;
+   this.canvas=el.ownerDocument.createElement('canvas');this.canvas.className='pet-swim-canvas';this.canvas.setAttribute('aria-hidden','true');
+   Object.assign(this.canvas.style,{position:'absolute',pointerEvents:'none',display:'none'});el.append(this.canvas);
+   this.source=el.ownerDocument.createElement('canvas');this.onLoad=()=>this.invalidate();el.addEventListener('load',this.onLoad,true);el.addEventListener('error',this.onLoad,true);
+  }
+  invalidate(){this.dirty=true;}
+  compose(){
+   const images=[...this.el.querySelectorAll('img[data-slot]')].filter(img=>!img.hidden);
+   if(!images.length||images.some(img=>!img.complete||!img.naturalWidth))return false;
+   const base=this.base,number=v=>parseFloat(v)||0,layers=images.map(img=>{const w=number(img.style.width)*base/100,h=number(img.style.height)*base/100;return {img,x:number(img.style.left)*base/100,y:base-number(img.style.bottom)*base/100-h,w,h,z:number(img.style.zIndex)};}).sort((a,b)=>a.z-b.z);
+   const left=Math.floor(Math.min(0,...layers.map(l=>l.x))),top=Math.floor(Math.min(0,...layers.map(l=>l.y))),right=Math.ceil(Math.max(base,...layers.map(l=>l.x+l.w))),bottom=Math.ceil(Math.max(base,...layers.map(l=>l.y+l.h)));
+   this.source.width=right-left;this.source.height=bottom-top;const context=this.source.getContext('2d');
+   this.smooth=layers.some(l=>l.img.style.imageRendering!=='pixelated');context.imageSmoothingEnabled=this.smooth;
+   for(const l of layers)context.drawImage(l.img,l.x-left,l.y-top,l.w,l.h);
+   this.pad=Math.ceil(base*.03)+2;this.left=left;this.canvas.width=this.source.width;this.canvas.height=this.source.height+this.pad*2;
+   Object.assign(this.canvas.style,{left:left/base*100+'%',top:(top-this.pad)/base*100+'%',width:this.source.width/base*100+'%',height:this.canvas.height/base*100+'%',display:''});
+   this.el.dataset.swimming='true';this.dirty=false;this.ready=true;return true;
+  }
+  step(body,dt=1/60,reducedMotion=false){
+   const wasDirty=this.dirty;
+   if(this.dirty&&!this.compose()){this.canvas.style.display='none';delete this.el.dataset.swimming;this.ready=false;return;}
+   const speed=Math.abs(body.vx),target=!reducedMotion&&body.mode==='walking'&&speed>2?Math.min(1,speed/22):0,previous=this.weight;
+   this.weight+=(target-this.weight)*(1-Math.exp(-Math.min(.05,dt)*12));if(this.weight<.001)this.weight=0;
+   if(!wasDirty&&!previous&&!this.weight)return;
+   this.phase+=Math.min(.05,dt)*(5.5+Math.min(speed,80)*.025);
+   const context=this.canvas.getContext('2d'),width=this.source.width,height=this.source.height;context.clearRect(0,0,this.canvas.width,this.canvas.height);context.imageSmoothingEnabled=this.smooth;
+   const amplitude=this.base*.025*this.weight;
+   if(!amplitude){context.drawImage(this.source,0,this.pad);return;}
+   for(let x=0;x<width;x+=2){const u=Math.max(0,Math.min(1,(x+this.left)/this.base)),tail=this.reverse?u:1-u,offset=Math.sin(this.phase-u*Math.PI*2*.85)*amplitude*(.35+.65*tail),slice=Math.min(2,width-x);context.drawImage(this.source,x,0,slice,height,x,this.pad+offset,slice,height);}
+  }
+  destroy(){this.el.removeEventListener('load',this.onLoad,true);this.el.removeEventListener('error',this.onLoad,true);delete this.el.dataset.swimming;this.canvas.remove();}
+ }
+ return {skin,hit,Swim};
 });

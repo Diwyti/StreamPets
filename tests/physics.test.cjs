@@ -2,6 +2,15 @@
 const assert=require('node:assert/strict'),{World}=require('../engine/physics.js');
 const run=(w,seconds,fn=()=>{})=>{for(let i=0;i<Math.ceil(seconds*120);i++){w.step(1/120);fn();}};
 {
+ const w=new World({width:1000,height:800}),b=w.add('turn',{x:500,seed:3});assert.equal(b.facing,1);
+ b.target=200;b.wait=100;run(w,.4);assert(b.vx<-2);assert.equal(b.facing,-1);
+ b.target=b.x;b.vx=0;run(w,.1);assert.equal(b.facing,-1,'Stopping keeps the last direction');
+ b.vx=.1;w.step();assert.equal(b.facing,-1,'Tiny residual motion does not flip the pet');
+ b.target=800;run(w,.4);assert(b.vx>2);assert.equal(b.facing,1);
+ b.x=w.width-b.radius-1;b.y=200;b.mode='air';b.support=null;b.vx=400;w.step(.05);assert(b.vx<0);assert.equal(b.facing,-1,'A wall bounce changes the facing direction');
+ console.log('PASS facing follows horizontal movement, keeps direction at rest, ignores tiny motion and follows wall bounces');
+}
+{
  const hits=[],w=new World({width:800,height:600,onImpact:h=>hits.push(h)}),b=w.add('fall',{x:200,y:110,seed:4});b.vx=800;b.omega=5;const modes=new Set();let compressed=false,rotated=false;run(w,12,()=>{modes.add(b.mode);if(b.impactY<-.1||b.impactX<-.1)compressed=true;if(Math.abs(b.angle)>.5)rotated=true;assert(Number.isFinite(b.x)&&Number.isFinite(b.y));assert(b.x>=b.radius&&b.x<=800-b.radius);});
  assert(hits.some(h=>h.axis==='x'),'Thrown pet ricochets from a wall');assert(hits.some(h=>h.surface==='floor'));assert(compressed&&rotated);assert(modes.has('lying')&&modes.has('getting-up')&&modes.has('walking'));assert.equal(b.support,'floor');assert.equal(b.angle,0);assert.equal(b.mode,'walking');console.log('PASS gravity, spinning throws, wall/floor ricochets, impact compression and lie-down/get-up/walk recovery');
 }

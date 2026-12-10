@@ -15,16 +15,17 @@
   leaf:['    oo  ','   oggo ','  ogwgo ',' oggggo ',' ogggo  ','  ogo   ','  oo    ']
  };
  class Effects{
-  constructor({document=globalThis.document,parent=document.body,reducedMotion=false,limit=256,perPet=24}={}){
-   Object.assign(this,{document,reducedMotion,limit,perPet,time:0,width:0,height:0});this.particles=[];this.pets=new Map();this.total={};this.destroyed=false;
+  constructor({document=globalThis.document,parent=document.body,reducedMotion=false,limit=256,perPet=24,effects={}}={}){
+   Object.assign(this,{document,reducedMotion,limit,perPet,effects,time:0,width:0,height:0});this.particles=[];this.pets=new Map();this.total={};this.destroyed=false;
    this.canvas=document.createElement('canvas');this.canvas.className='pet-emotions';this.canvas.setAttribute('aria-hidden','true');parent.append(this.canvas);this.ctx=this.canvas.getContext('2d');this.sprites={};
    for(const [kind,rows]of Object.entries(patterns)){const sprite=document.createElement('canvas');sprite.width=Math.max(...rows.map(r=>r.length));sprite.height=rows.length;const c=sprite.getContext('2d');for(let y=0;y<rows.length;y++)for(let x=0;x<rows[y].length;x++){const color=palette[rows[y][x]];if(color){c.fillStyle=color;c.fillRect(x,y,1,1);}}this.sprites[kind]=sprite;}
   }
+  enabled(kind){return this.effects[kind]!==false;}
   resize(width,height){width=Math.max(1,Math.round(width));height=Math.max(1,Math.round(height));if(width===this.width&&height===this.height)return;this.width=width;this.height=height;this.canvas.width=width;this.canvas.height=height;this.ctx.imageSmoothingEnabled=false;}
   mood(b){if(b.mode==='inspection')return 'proud';if(b.mode==='dragging')return 'stressed';if(b.mode==='lying')return 'dizzy';if(b.mode==='getting-up')return 'recovering';if(b.mode==='air')return b.vy>260&&Math.abs(b.vx)<b.vy*1.15?'falling':'flying';if(b.social?.mood)return b.social.mood;return Math.abs(b.vx)>7?'walking':'calm';}
   socialAnchor(b){const scale=b.inspectionScale||1;return {x:b.x+(b.seed%2?1:-1)*35*Math.min(scale,2),y:b.y-(b.size/2+Math.max(0,(b.headRatio||1)-1)*b.size)*scale-48};}
   emit(b,kind,x,y,{vx=0,vy=-40,life=.65,scale=2,gravity=0,angle=0,spin=0,length=25}={}){
-   if(this.destroyed||this.particles.length>=this.limit||this.particles.filter(p=>p.id===b.id).length>=this.perPet)return;
+   if(this.destroyed||!this.enabled(kind)||this.particles.length>=this.limit||this.particles.filter(p=>p.id===b.id).length>=this.perPet)return;
    if(this.reducedMotion){vx=vy=gravity=spin=0;life=Math.min(life,.45);}
    this.particles.push({id:b.id,kind,x,y,vx,vy,life,ttl:life,scale,gravity,angle,spin,length});this.total[kind]=(this.total[kind]||0)+1;
   }
@@ -60,8 +61,8 @@
    }
    for(const p of this.particles){p.ttl-=dt;p.vy+=p.gravity*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.angle+=p.spin*dt;}this.particles=this.particles.filter(p=>p.ttl>0&&alive.has(p.id));this.draw(bodies);
   }
-  drawGlyph(kind,x,y,scale=2,angle=0,alpha=1){const sprite=this.sprites[kind];if(!sprite)return;const c=this.ctx;c.save();c.globalAlpha=alpha;c.translate(Math.round(x),Math.round(y));if(angle)c.rotate(angle);const w=Math.round(sprite.width*scale),h=Math.round(sprite.height*scale);c.drawImage(sprite,-Math.round(w/2),-Math.round(h/2),w,h);c.restore();}
-  streak(x,y,angle,length,alpha){const c=this.ctx;c.save();c.globalAlpha=alpha;c.translate(Math.round(x),Math.round(y));c.rotate(angle);c.fillStyle=palette.o;c.fillRect(-length,-3,length,6);c.fillStyle=palette.w;c.fillRect(-length+2,-1,length-4,2);c.restore();}
+  drawGlyph(kind,x,y,scale=2,angle=0,alpha=1){const sprite=this.sprites[kind];if(!this.enabled(kind)||!sprite)return;const c=this.ctx;c.save();c.globalAlpha=alpha;c.translate(Math.round(x),Math.round(y));if(angle)c.rotate(angle);const w=Math.round(sprite.width*scale),h=Math.round(sprite.height*scale);c.drawImage(sprite,-Math.round(w/2),-Math.round(h/2),w,h);c.restore();}
+  streak(x,y,angle,length,alpha){if(!this.enabled('streak'))return;const c=this.ctx;c.save();c.globalAlpha=alpha;c.translate(Math.round(x),Math.round(y));c.rotate(angle);c.fillStyle=palette.o;c.fillRect(-length,-3,length,6);c.fillStyle=palette.w;c.fillRect(-length+2,-1,length-4,2);c.restore();}
   draw(bodies){const c=this.ctx;c.clearRect(0,0,this.width,this.height);for(const b of bodies){const mood=this.pets.get(b.id)?.mood;if(mood==='dizzy'){for(let i=0;i<3;i++){const a=(this.reducedMotion?0:this.time*2.8)+i*tau/3;this.drawGlyph('star',b.x+Math.cos(a)*36,b.y-48+Math.sin(a)*5,1.8,Math.sin(a)*.25,.85+Math.sin(a)*.15);}}
     else if(mood==='stressed'){if(this.reducedMotion)this.drawGlyph('drop',b.x+b.radius+4,b.y-25,2);else{for(const side of [-1,1])this.drawGlyph('drop',b.x+side*(b.radius+8),b.y-26+Math.sin(this.time*8+side)*3,2.2,side*.28);this.drawGlyph('alarm',b.x+34,b.y-48,1.8,Math.sin(this.time*10)*.1);}}
     else if(['angry','curious','sleepy'].includes(mood)){const a=this.socialAnchor(b);this.drawGlyph({angry:'anger',curious:'question',sleepy:'sleep'}[mood],a.x,a.y,1.8,this.reducedMotion?0:Math.sin(this.time*4)*.06,.9);}

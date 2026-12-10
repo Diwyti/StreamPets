@@ -10,3 +10,5 @@
 
 /* Portable theme sizing: these variables come from config/settings.json. */
 .pet{width:var(--pet-size,106px);height:var(--pet-size,106px)}.pet-name{font-size:var(--name-size,16px);bottom:calc(var(--pet-size,106px) + 8px + var(--pet-head-rise,0px) + var(--inspection-name-rise,0px))}.summon .sprite{width:var(--summon-size,212px)}.sprite,.sprite img{image-rendering:var(--image-rendering,pixelated)}
+
+.sprite[data-swimming=true]>img[data-slot]{visibility:hidden}.pet-swim-canvas{pointer-events:none;image-rendering:var(--image-rendering,pixelated)}

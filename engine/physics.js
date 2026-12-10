@@ -5,7 +5,7 @@
  class World{
   constructor({width=1920,height=1080,gravity=1800,floorMargin=16,motion=true,onImpact=()=>{}}={}){Object.assign(this,{width,height,gravity,floorMargin,motion,onImpact,time:0});this.bodies=new Map();this.platforms=new Map();}
   get floor(){return this.height-this.floorMargin;}
-  add(id,{x=this.width/2,y,size=106,seed=1}={}){if(this.bodies.has(id))return this.bodies.get(id);const radius=size*.46,b={id,size,radius,seed,x:clamp(x,radius,this.width-radius),y:y??this.floor-radius,vx:0,vy:0,angle:0,omega:0,mode:y===undefined?'walking':'air',support:y===undefined?'floor':null,target:x,wait:3+seed%7,age:0,collisions:0,impactX:0,impactY:0,impactVX:0,impactVY:0,lastImpact:-10,rest:0,getUp:0};this.bodies.set(id,b);return b;}
+  add(id,{x=this.width/2,y,size=106,seed=1}={}){if(this.bodies.has(id))return this.bodies.get(id);const radius=size*.46,b={id,size,radius,seed,x:clamp(x,radius,this.width-radius),y:y??this.floor-radius,vx:0,vy:0,angle:0,omega:0,mode:y===undefined?'walking':'air',support:y===undefined?'floor':null,target:x,wait:3+seed%7,age:0,collisions:0,impactX:0,impactY:0,impactVX:0,impactVY:0,facing:1,lastImpact:-10,rest:0,getUp:0};this.bodies.set(id,b);return b;}
   remove(id){this.bodies.delete(id);}
   surface(id){return id==='floor'?{id:'floor',x:0,y:this.floor,width:this.width,vx:0,vy:0}:this.platforms.get(id);}
   setPlatforms(list=[],dt=1/60){const next=new Map();for(const s of list){if(!s||typeof s.id!=='string'||!['x','y','width'].every(k=>Number.isFinite(s[k]))||s.width<20)continue;const old=this.platforms.get(s.id),dx=old?s.x-old.x:0,dy=old?s.y-old.y:0;next.set(s.id,{id:s.id,x:s.x,y:s.y,width:s.width,previousY:old?.y??s.y,dx,dy,vx:clamp(dx/Math.max(.001,dt),-2000,2000),vy:clamp(dy/Math.max(.001,dt),-2000,2000)});}
@@ -49,7 +49,7 @@
   step(dt=1/60){dt=clamp(dt,0,.1);const steps=Math.max(1,Math.ceil(dt*120));for(let i=0;i<steps;i++)this.substep(dt/steps);}
   substep(dt){this.time+=dt;const bodies=[...this.bodies.values()];for(const b of bodies){b.age+=dt;b.impactVX+=(-b.impactX*220-b.impactVX*12)*dt;b.impactVY+=(-b.impactY*220-b.impactVY*12)*dt;b.impactX=clamp(b.impactX+b.impactVX*dt,-.35,.35);b.impactY=clamp(b.impactY+b.impactVY*dt,-.4,.35);if(b.mode==='inspection'){b.vx=b.vy=0;}else if(b.mode==='dragging')this.held(b,dt);else if(b.mode==='air')this.airborne(b,dt);else this.supported(b,dt);b.x=clamp(b.x,b.radius,Math.max(b.radius,this.width-b.radius));}
    const sorted=bodies.sort((a,b)=>a.x-b.x);for(let i=0;i<sorted.length;i++)for(let j=i+1;j<sorted.length;j++){if(sorted[j].x-sorted[i].x>sorted[i].radius+sorted[j].radius)break;this.pair(sorted[i],sorted[j],dt);}
-   for(const b of bodies){b.x=clamp(b.x,b.radius,Math.max(b.radius,this.width-b.radius));if(b.mode!=='dragging'){b.vx=clamp(b.vx,-2000,2000);b.vy=clamp(b.vy,-1800,1800);b.omega=clamp(b.omega,-16,16);}}
+   for(const b of bodies){if(['walking','air','dragging'].includes(b.mode)&&Math.abs(b.vx)>2)b.facing=Math.sign(b.vx);b.x=clamp(b.x,b.radius,Math.max(b.radius,this.width-b.radius));if(b.mode!=='dragging'){b.vx=clamp(b.vx,-2000,2000);b.vy=clamp(b.vy,-1800,1800);b.omega=clamp(b.omega,-16,16);}}
   }
  }
  return {World};

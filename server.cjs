@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const configTools=require('./lib/config.cjs'),{PetStore}=require('./lib/store.cjs'),{catalog:readCatalog,pick}=require('./lib/catalog.cjs'),{connect}=require('./lib/bridge.cjs');
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 const {presentation:residentPresentation}=require('./lib/resident.cjs');
 const customization=require('./lib/customization.cjs');
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');

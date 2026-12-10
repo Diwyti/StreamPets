@@ -1,6 +1,6 @@
 {
   "name": "stream-pets-local",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Independent local Twitch pet system with replaceable themes",
   "scripts": {"start": "node server.cjs", "test": "node tests/run.cjs"},
